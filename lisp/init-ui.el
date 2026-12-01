@@ -56,17 +56,6 @@
     (add-hook 'server-after-make-frame-hook #'shiro-set-font)
   (add-hook 'after-init-hook #'shiro-set-font))
 
-;;; Padding
-
-(use-package spacious-padding
-  :init (spacious-padding-mode)
-  :custom (spacious-padding-widths
-           '(:internal-border-width 16
-                                    :right-divider-width 1
-                                    :fringe-width 8
-                                    :tab-width 0
-                                    :mode-line-width 12)))
-
 ;;; Line Numbers
 
 (add-hook 'prog-mode-hook #'display-line-numbers-mode)
