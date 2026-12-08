@@ -15,9 +15,7 @@
   ;; Servers
   (add-to-list 'eglot-server-programs
                '((java-mode java-ts-mode) "jdtls" "--enable-preview"))
-  (add-to-list 'eglot-server-programs '(kotlin-ts-mode "kotlin-lsp" "--stdio"))
   (add-to-list 'eglot-server-programs '(python-base-mode "rass" "python"))
-  (add-to-list 'eglot-server-programs '(qml-ts-mode "qmlls6"))
   (add-to-list 'eglot-server-programs
                '(rust-ts-mode "rust-analyzer" :initializationOptions
                               (:check (:command "clippy"))))
@@ -47,21 +45,13 @@
                 html-ts-mode-hook
                 java-ts-mode-hook
                 js-base-mode-hook
-                kotlin-ts-mode-hook
                 lua-ts-mode-hook
                 mhtml-ts-mode-hook
                 python-base-mode-hook
-                qml-ts-mode-hook
                 rust-ts-mode-hook))
   (add-hook hook #'eglot-ensure))
 
 ;;; Tree-sitter
-
-(use-package kotlin-ts-mode
-  :mode "\\.kt\\'")
-
-(use-package qml-ts-mode
-  :ensure (:host github :repo "xhcoding/qml-ts-mode"))
 
 (defun shiro--treesit-generate-language-source
     (lang revision &optional repo source-dir)
@@ -100,9 +90,7 @@ files within the repository."
                 (typescript "v0.23.2" "tree-sitter/tree-sitter-typescript" "typescript/src")
 
                 ;; Third-Party Grammars
-                (kotlin "0.3.8" "fwcd/tree-sitter-kotlin")
-                (lua "v0.5.0" "tree-sitter-grammars/tree-sitter-lua")
-                (qmljs "0.3.1" "yuja/tree-sitter-qmljs"))))
+                (lua "v0.5.0" "tree-sitter-grammars/tree-sitter-lua"))))
 
 (setq treesit-font-lock-level 4)
 
